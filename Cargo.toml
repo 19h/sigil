@@ -1,0 +1,24 @@
+[package]
+name = "sigil"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Statistical & Instruction-Grammar ISA Locator"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "sigil"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigil"
+path = "src/bin/sigil.rs"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+[profile.dev]
+opt-level = 1
